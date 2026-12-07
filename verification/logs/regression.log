@@ -1,0 +1,37 @@
+RESET PASS accepted=5 delivered=5
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=1 ratio=0 writes=100063 reads=100031 flushed=32 checks=300134 errors=0
+PASS seed=1 ratio=0
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=1 ratio=1 writes=100028 reads=100017 flushed=11 checks=300071 errors=0
+PASS seed=1 ratio=1
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=1 ratio=2 writes=100049 reads=100023 flushed=26 checks=300105 errors=0
+PASS seed=1 ratio=2
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=1 ratio=3 writes=100055 reads=100030 flushed=25 checks=300124 errors=0
+PASS seed=1 ratio=3
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=17 ratio=0 writes=100063 reads=100031 flushed=32 checks=300134 errors=0
+PASS seed=17 ratio=0
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=17 ratio=1 writes=100028 reads=100017 flushed=11 checks=300071 errors=0
+PASS seed=17 ratio=1
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=17 ratio=2 writes=100054 reads=100028 flushed=26 checks=300120 errors=0
+PASS seed=17 ratio=2
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=17 ratio=3 writes=100056 reads=100031 flushed=25 checks=300127 errors=0
+PASS seed=17 ratio=3
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=2026 ratio=0 writes=100064 reads=100032 flushed=32 checks=300137 errors=0
+PASS seed=2026 ratio=0
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=2026 ratio=1 writes=100028 reads=100017 flushed=11 checks=300071 errors=0
+PASS seed=2026 ratio=1
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=2026 ratio=2 writes=100048 reads=100022 flushed=26 checks=300102 errors=0
+PASS seed=2026 ratio=2
+SCORE data=0 capacity=0 underflow=0
+SUMMARY seed=2026 ratio=3 writes=100052 reads=100027 flushed=25 checks=300115 errors=0
+PASS seed=2026 ratio=3
