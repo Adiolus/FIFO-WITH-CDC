@@ -17,8 +17,11 @@ module tb_async_fifo #(parameter int DATA_WIDTH=8, ADDR_WIDTH=4);
     int blocked_w, blocked_r, both_full, both_empty;
     int w_half, r_half, w_left, r_left;
     int unsigned rng, clock_rng;
-    bit short_run;
+    bit short_run, passed;
     word_t queue[$];
+`ifdef QUESTA_COVERAGE
+    fifo_coverage_pkg::fifo_coverage #(DEPTH) coverage_i=new();
+`endif
 
     function automatic int unsigned advance(int unsigned x);
         x ^= x<<13; x ^= x>>17; return x ^ (x<<5);
@@ -150,6 +153,7 @@ module tb_async_fifo #(parameter int DATA_WIDTH=8, ADDR_WIDTH=4);
         if (dut.checker_i.failed!=0) $fatal(1,"SVA FAIL seed=%0d ratio=%0d",seed,ratio);
 `endif
         if (errors!=0) $fatal(1,"TB FAIL seed=%0d ratio=%0d",seed,ratio);
+        passed=1;
         $display("PASS seed=%0d ratio=%0d",seed,ratio);
         $finish;
     end
