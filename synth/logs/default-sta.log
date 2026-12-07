@@ -1,0 +1,76 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Worst setup path in wr_clk
+Startpoint: wr_en (input port clocked by wr_clk)
+Endpoint: _560_ (rising edge-triggered flip-flop clocked by wr_clk)
+Path Group: wr_clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock wr_clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   1.000    1.000 ^ input external delay
+   0.000    1.000 ^ wr_en (in)
+   0.204    1.204 v _282_/Y (sky130_fd_sc_hd__nand4b_1)
+   0.367    1.571 ^ _290_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.250    1.821 ^ _292_/X (sky130_fd_sc_hd__xor2_1)
+   0.169    1.989 v _305_/Y (sky130_fd_sc_hd__a32oi_1)
+   0.388    2.377 v _306_/X (sky130_fd_sc_hd__maj3_1)
+   0.173    2.551 v _319_/X (sky130_fd_sc_hd__xor2_1)
+   0.074    2.625 ^ _320_/Y (sky130_fd_sc_hd__nand2_1)
+   0.005    2.630 ^ _560_/D (sky130_fd_sc_hd__dfstp_2)
+            2.630   data arrival time
+
+  10.000   10.000   clock wr_clk (rise edge)
+   0.000   10.000   clock network delay (ideal)
+   0.000   10.000   clock reconvergence pessimism
+           10.000 ^ _560_/CLK (sky130_fd_sc_hd__dfstp_2)
+  -0.062    9.938   library setup time
+            9.938   data required time
+-----------------------------------------------------------
+            9.938   data required time
+           -2.630   data arrival time
+-----------------------------------------------------------
+            7.309   slack (MET)
+
+
+Worst setup path in rd_clk
+Startpoint: _534_ (rising edge-triggered flip-flop clocked by rd_clk)
+Endpoint: _524_ (rising edge-triggered flip-flop clocked by rd_clk)
+Path Group: rd_clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock rd_clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _534_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   1.461    1.461 ^ _534_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.481    1.941 ^ _325_/X (sky130_fd_sc_hd__and4b_1)
+   0.124    2.065 v _340_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.321    2.386 v _341_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.353    2.739 v _346_/X (sky130_fd_sc_hd__maj3_1)
+   0.175    2.914 ^ _347_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.118    3.032 v _350_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.273    3.305 ^ _368_/Y (sky130_fd_sc_hd__nor4_1)
+   0.005    3.310 ^ _524_/D (sky130_fd_sc_hd__dfstp_2)
+            3.310   data arrival time
+
+  14.000   14.000   clock rd_clk (rise edge)
+   0.000   14.000   clock network delay (ideal)
+   0.000   14.000   clock reconvergence pessimism
+           14.000 ^ _524_/CLK (sky130_fd_sc_hd__dfstp_2)
+  -0.098   13.902   library setup time
+           13.902   data required time
+-----------------------------------------------------------
+           13.902   data required time
+           -3.310   data arrival time
+-----------------------------------------------------------
+           10.592   slack (MET)
+
+
