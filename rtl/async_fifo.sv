@@ -1,157 +1,108 @@
 `timescale 1ns/1ps
-
-// Asynchronous FIFO using Gray-coded pointers and two-flop CDC synchronizers.
-// Interface contract:
-// - wr_en is accepted only when full==0.
-// - rd_en is accepted only when empty==0.
-// - rdata is registered and updates after an accepted read.
-// - DEPTH must be a power of two and >= 4.
-// Reset is active-low asynchronous assertion. Deassertion is synchronized
-// independently into each clock domain.
+// Original positional port and parameter order. DEPTH is a compatibility
+// override. Zero selects depth from ADDR_WIDTH alone (default 16 words).
 module async_fifo #(
-    parameter int DATA_WIDTH = 8,
-    parameter int DEPTH      = 16,
-    parameter int ADDR_WIDTH = $clog2(DEPTH)
+    parameter int DATA_WIDTH = 8, DEPTH = 0,
+    parameter int ADDR_WIDTH = DEPTH == 0 ? 4 : $clog2(DEPTH)
 ) (
-    input  logic                  wr_clk,
-    input  logic                  rd_clk,
-    input  logic                  rst_n,
-
-    input  logic                  wr_en,
-    input  logic [DATA_WIDTH-1:0] wr_data,
-    output logic                  full,
-
-    input  logic                  rd_en,
+    input logic wr_clk, rd_clk, rst_n, wr_en,
+    input logic [DATA_WIDTH-1:0] wr_data,
+    output logic full,
+    input logic rd_en,
     output logic [DATA_WIDTH-1:0] rd_data,
-    output logic                  empty
+    output logic empty
 );
+    initial if (DEPTH != 0 && (DEPTH < 4 || DEPTH != (1 << ADDR_WIDTH)))
+        $fatal(1,"DEPTH must agree with ADDR_WIDTH and be a power of two >= 4");
+    async_fifo_core #(.DATA_WIDTH(DATA_WIDTH), .ADDR_WIDTH(ADDR_WIDTH),
+                      .ENABLE_ALMOST(0)) core (
+        .wr_clk, .rd_clk, .wr_reset_n(rst_n), .rd_reset_n(rst_n),
+        .wr_en, .wr_data, .full, .rd_en, .rd_data, .empty,
+        .almost_full(), .almost_empty()
+    );
+endmodule
 
-    localparam int PTR_WIDTH = ADDR_WIDTH + 1;
-
-    // Elaboration-time parameter checks. DEPTH must be a power of two >= 4.
+module async_fifo_core #(
+    parameter int DATA_WIDTH = 8, ADDR_WIDTH = 4,
+    parameter bit ENABLE_ALMOST = 1,
+    parameter int ALMOST_FULL_LEVEL = (1 << ADDR_WIDTH) - 1, ALMOST_EMPTY_LEVEL = 1
+) (
+    input logic wr_clk, rd_clk, wr_reset_n, rd_reset_n, wr_en,
+    input logic [DATA_WIDTH-1:0] wr_data,
+    output logic full,
+    input logic rd_en,
+    output logic [DATA_WIDTH-1:0] rd_data,
+    output logic empty, almost_full, almost_empty
+);
+    localparam int DEPTH = 1 << ADDR_WIDTH;
+    typedef logic [ADDR_WIDTH:0] ptr_t;
     initial begin
-        if (DEPTH < 4)
-            $fatal(1, "async_fifo: DEPTH must be >= 4");
-        if ((DEPTH & (DEPTH - 1)) != 0)
-            $fatal(1, "async_fifo: DEPTH must be a power of two");
-        if (ADDR_WIDTH != $clog2(DEPTH))
-            $fatal(1, "async_fifo: ADDR_WIDTH must equal $clog2(DEPTH)");
+        if (DATA_WIDTH < 1 || ADDR_WIDTH < 2 || ADDR_WIDTH > 30)
+            $fatal(1,"unsupported FIFO dimensions");
+        if (ENABLE_ALMOST && (ALMOST_EMPTY_LEVEL < 0 || ALMOST_EMPTY_LEVEL > DEPTH ||
+                              ALMOST_FULL_LEVEL < 0 || ALMOST_FULL_LEVEL > DEPTH))
+            $fatal(1,"watermark outside FIFO capacity");
     end
 
-    logic wr_rst_n, rd_rst_n;
+    // Reset-domain crossing: either independent input flushes the whole FIFO.
+    // Async assertion, two local clock edges to release each reset tree.
+    wire flush_n = wr_reset_n && rd_reset_n;
+    (* ASYNC_REG = "TRUE" *) logic [1:0] wr_pipe, rd_pipe;
+    always_ff @(posedge wr_clk or negedge flush_n)
+        if (!flush_n) wr_pipe <= '0; else wr_pipe <= {wr_pipe[0],1'b1};
+    always_ff @(posedge rd_clk or negedge flush_n)
+        if (!flush_n) rd_pipe <= '0; else rd_pipe <= {rd_pipe[0],1'b1};
+    wire wr_rst_n = wr_pipe[1];
+    wire rd_rst_n = rd_pipe[1];
 
-    // Reset synchronizers: asynchronous assertion, synchronous deassertion.
-    (* ASYNC_REG = "TRUE" *) logic [1:0] wr_reset_pipe;
-    (* ASYNC_REG = "TRUE" *) logic [1:0] rd_reset_pipe;
+    function automatic ptr_t gray(input ptr_t b);
+        gray = (b >> 1) ^ b;
+    endfunction
+    function automatic ptr_t binary(input ptr_t g);
+        for (int i=0; i<=ADDR_WIDTH; i++) binary[i] = ^(g >> i);
+    endfunction
+    ptr_t wr_bin, rd_bin, wr_gray, rd_gray;
+    (* ASYNC_REG = "TRUE" *) ptr_t rd_gray_sync1, rd_gray_sync2;
+    (* ASYNC_REG = "TRUE" *) ptr_t wr_gray_sync1, wr_gray_sync2;
+    // Read pointer crosses to write clock. Only stage two feeds consumers.
+    always_ff @(posedge wr_clk or negedge wr_rst_n)
+        if (!wr_rst_n) begin rd_gray_sync1 <= '0; rd_gray_sync2 <= '0; end
+        else begin rd_gray_sync1 <= rd_gray; rd_gray_sync2 <= rd_gray_sync1; end
+    // Write pointer crosses to read clock in the opposite direction.
+    always_ff @(posedge rd_clk or negedge rd_rst_n)
+        if (!rd_rst_n) begin wr_gray_sync1 <= '0; wr_gray_sync2 <= '0; end
+        else begin wr_gray_sync1 <= wr_gray; wr_gray_sync2 <= wr_gray_sync1; end
 
-    always_ff @(posedge wr_clk or negedge rst_n) begin
-        if (!rst_n)
-            wr_reset_pipe <= 2'b00;
-        else
-            wr_reset_pipe <= {wr_reset_pipe[0], 1'b1};
-    end
+    wire wr_fire = wr_en && !full;
+    wire rd_fire = rd_en && !empty;
+    wire ptr_t wn = wr_bin + ptr_t'(wr_fire);
+    wire ptr_t rn = rd_bin + ptr_t'(rd_fire);
+    wire ptr_t wg = gray(wn);
+    wire ptr_t rg = gray(rn);
+    wire ptr_t r_seen = rd_gray_sync2;
+    wire ptr_t w_seen = wr_gray_sync2;
+    localparam ptr_t FULL_MASK = ptr_t'(3) << (ADDR_WIDTH-1);
+    wire at_capacity = wg == (r_seen ^ FULL_MASK);
 
-    always_ff @(posedge rd_clk or negedge rst_n) begin
-        if (!rst_n)
-            rd_reset_pipe <= 2'b00;
-        else
-            rd_reset_pipe <= {rd_reset_pipe[0], 1'b1};
-    end
-
-    assign wr_rst_n = wr_reset_pipe[1];
-    assign rd_rst_n = rd_reset_pipe[1];
-
-    // Storage is written in the write domain and read on accepted reads.
-    // This coding style is suitable for simulation and commonly maps to
-    // registers/distributed RAM; a target FPGA/ASIC memory may need adaptation.
+    // Payload CDC: dual-clock storage. The synchronised pointer publishes a
+    // completed write; a slot is not reused until the read pointer returns.
     logic [DATA_WIDTH-1:0] mem [0:DEPTH-1];
-
-    logic [PTR_WIDTH-1:0] wr_bin, wr_gray;
-    logic [PTR_WIDTH-1:0] rd_bin, rd_gray;
-
-    logic [PTR_WIDTH-1:0] wr_bin_next, wr_gray_next;
-    logic [PTR_WIDTH-1:0] rd_bin_next, rd_gray_next;
-
-    (* ASYNC_REG = "TRUE" *) logic [PTR_WIDTH-1:0] rd_gray_sync1, rd_gray_sync2;
-    (* ASYNC_REG = "TRUE" *) logic [PTR_WIDTH-1:0] wr_gray_sync1, wr_gray_sync2;
-
-    logic full_next, empty_next;
-    logic wr_fire, rd_fire;
-
-    assign wr_fire = wr_en && !full;
-    assign rd_fire = rd_en && !empty;
-
-    // Pointer next-state logic. Only accepted operations advance pointers.
-    always_comb begin
-        wr_bin_next  = wr_bin + PTR_WIDTH'(wr_fire);
-        wr_gray_next = (wr_bin_next >> 1) ^ wr_bin_next;
-
-        rd_bin_next  = rd_bin + PTR_WIDTH'(rd_fire);
-        rd_gray_next = (rd_bin_next >> 1) ^ rd_bin_next;
-    end
-
-    // Write-side pointer and full flag.
-    always_ff @(posedge wr_clk or negedge wr_rst_n) begin
+    always_ff @(posedge wr_clk)
+        if (wr_fire) mem[wr_bin[ADDR_WIDTH-1:0]] <= wr_data;
+    always_ff @(posedge wr_clk or negedge wr_rst_n)
         if (!wr_rst_n) begin
-            wr_bin <= '0;
-            wr_gray <= '0;
-            full <= 1'b0;
+            wr_bin <= '0; wr_gray <= '0; full <= 1; almost_full <= ENABLE_ALMOST;
         end else begin
-            wr_bin <= wr_bin_next;
-            wr_gray <= wr_gray_next;
-            full <= full_next;
-            if (wr_fire)
-                mem[wr_bin[ADDR_WIDTH-1:0]] <= wr_data;
+            wr_bin <= wn; wr_gray <= wg; full <= at_capacity;
+            almost_full <= ENABLE_ALMOST && (ptr_t'(wn - binary(r_seen)) >= ptr_t'(ALMOST_FULL_LEVEL));
         end
-    end
-
-    // Full when next write Gray pointer equals synchronized read Gray pointer
-    // with the top two Gray bits inverted (standard power-of-two async FIFO).
-    always_comb begin
-        full_next = (wr_gray_next ==
-                     {~rd_gray_sync2[PTR_WIDTH-1:PTR_WIDTH-2],
-                       rd_gray_sync2[PTR_WIDTH-3:0]});
-    end
-
-    // Read-side pointer and empty flag. Read data is registered on accepted read.
-    always_ff @(posedge rd_clk or negedge rd_rst_n) begin
+    always_ff @(posedge rd_clk or negedge rd_rst_n)
         if (!rd_rst_n) begin
-            rd_bin <= '0;
-            rd_gray <= '0;
-            empty <= 1'b1;
+            rd_bin <= '0; rd_gray <= '0; empty <= 1; almost_empty <= ENABLE_ALMOST;
             rd_data <= '0;
         end else begin
-            rd_bin <= rd_bin_next;
-            rd_gray <= rd_gray_next;
-            empty <= empty_next;
-            if (rd_fire)
-                rd_data <= mem[rd_bin[ADDR_WIDTH-1:0]];
+            rd_bin <= rn; rd_gray <= rg; empty <= rg == w_seen;
+            almost_empty <= ENABLE_ALMOST && (ptr_t'(binary(w_seen) - rn) <= ptr_t'(ALMOST_EMPTY_LEVEL));
+            if (rd_fire) rd_data <= mem[rd_bin[ADDR_WIDTH-1:0]];
         end
-    end
-
-    always_comb begin
-        empty_next = (rd_gray_next == wr_gray_sync2);
-    end
-
-    // Cross only Gray-coded pointers; use two synchronizer stages per domain.
-    always_ff @(posedge wr_clk or negedge wr_rst_n) begin
-        if (!wr_rst_n) begin
-            rd_gray_sync1 <= '0;
-            rd_gray_sync2 <= '0;
-        end else begin
-            rd_gray_sync1 <= rd_gray;
-            rd_gray_sync2 <= rd_gray_sync1;
-        end
-    end
-
-    always_ff @(posedge rd_clk or negedge rd_rst_n) begin
-        if (!rd_rst_n) begin
-            wr_gray_sync1 <= '0;
-            wr_gray_sync2 <= '0;
-        end else begin
-            wr_gray_sync1 <= wr_gray;
-            wr_gray_sync2 <= wr_gray_sync1;
-        end
-    end
-
 endmodule

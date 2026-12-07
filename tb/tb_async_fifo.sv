@@ -46,7 +46,7 @@ module tb_async_fifo;
 
     // Reference queue: enqueue only accepted writes.
     always @(posedge wr_clk) begin
-        if (rst_n && dut.wr_rst_n) begin
+        if (rst_n && dut.core.wr_rst_n) begin
             if (wr_en && !full) begin
                 expected_q.push_back(wr_data);
                 accepted_writes++;
@@ -60,7 +60,7 @@ module tb_async_fifo;
     // nonblocking assignment to registered rd_data has taken effect.
     always @(posedge rd_clk) begin : read_scoreboard
         byte unsigned expected;
-        if (rst_n && dut.rd_rst_n) begin
+        if (rst_n && dut.core.rd_rst_n) begin
             if (rd_en && !empty) begin
                 if (expected_q.size() == 0) begin
                     $error("Scoreboard underflow: DUT accepted a read with no expected data");
@@ -223,15 +223,15 @@ module tb_async_fifo;
     // Meaningful safety assertions: a blocked operation must not advance
     // its corresponding binary pointer. Disable during reset.
     property write_pointer_holds_when_full;
-        @(posedge wr_clk) disable iff (!rst_n || !dut.wr_rst_n)
-            (full && wr_en) |=> $stable(dut.wr_bin);
+        @(posedge wr_clk) disable iff (!rst_n || !dut.core.wr_rst_n)
+            (full && wr_en) |=> $stable(dut.core.wr_bin);
     endproperty
     assert property (write_pointer_holds_when_full)
         else $error("Write pointer advanced despite full");
 
     property read_pointer_holds_when_empty;
-        @(posedge rd_clk) disable iff (!rst_n || !dut.rd_rst_n)
-            (empty && rd_en) |=> $stable(dut.rd_bin);
+        @(posedge rd_clk) disable iff (!rst_n || !dut.core.rd_rst_n)
+            (empty && rd_en) |=> $stable(dut.core.rd_bin);
     endproperty
     assert property (read_pointer_holds_when_empty)
         else $error("Read pointer advanced despite empty");
