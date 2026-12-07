@@ -56,10 +56,18 @@ module async_fifo_core #(
     wire rd_rst_n = rd_pipe[1];
 
     function automatic ptr_t gray(input ptr_t b);
+`ifdef FIFO_MUT_BINARY
+        gray = b; // coherent binary transport; no Gray encoding on the bus
+`else
         gray = (b >> 1) ^ b;
+`endif
     endfunction
     function automatic ptr_t binary(input ptr_t g);
+`ifdef FIFO_MUT_BINARY
+        binary = g;
+`else
         for (int i=0; i<=ADDR_WIDTH; i++) binary[i] = ^(g >> i);
+`endif
     endfunction
     ptr_t wr_bin, rd_bin, wr_gray, rd_gray;
     (* ASYNC_REG = "TRUE" *) ptr_t rd_gray_sync1, rd_gray_sync2;
@@ -79,10 +87,25 @@ module async_fifo_core #(
     wire ptr_t rn = rd_bin + ptr_t'(rd_fire);
     wire ptr_t wg = gray(wn);
     wire ptr_t rg = gray(rn);
+    // Negative controls for verification. Choose at most one per build.
+`ifdef FIFO_MUT_ONE_FF
+    wire ptr_t r_seen = rd_gray_sync1;
+    wire ptr_t w_seen = wr_gray_sync1;
+`elsif FIFO_MUT_RAW
+    wire ptr_t r_seen = rd_gray;
+    wire ptr_t w_seen = wr_gray;
+`else
     wire ptr_t r_seen = rd_gray_sync2;
     wire ptr_t w_seen = wr_gray_sync2;
+`endif
     localparam ptr_t FULL_MASK = ptr_t'(3) << (ADDR_WIDTH-1);
+`ifdef FIFO_MUT_BINARY
+    wire at_capacity = wn == (r_seen ^ ptr_t'(DEPTH));
+`elsif FIFO_MUT_LATE_FULL
+    wire at_capacity = gray(wn - 1'b1) == (r_seen ^ FULL_MASK);
+`else
     wire at_capacity = wg == (r_seen ^ FULL_MASK);
+`endif
 
     // Payload CDC: dual-clock storage. The synchronised pointer publishes a
     // completed write; a slot is not reused until the read pointer returns.

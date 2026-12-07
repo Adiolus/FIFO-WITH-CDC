@@ -14,6 +14,7 @@ module tb_async_fifo #(parameter int DATA_WIDTH=8, ADDR_WIDTH=4);
     async_fifo_core #(.DATA_WIDTH(DATA_WIDTH),.ADDR_WIDTH(ADDR_WIDTH)) dut(.*);
 
     int seed, ratio, checks, errors, written, received, flushed;
+    bit data_error, capacity_error, empty_error;
     int blocked_w, blocked_r, both_full, both_empty;
     int w_half, r_half, w_left, r_left;
     int unsigned rng, clock_rng;
@@ -57,16 +58,21 @@ module tb_async_fifo #(parameter int DATA_WIDTH=8, ADDR_WIDTH=4);
     // before appending a coincident write, using the pre-edge observations.
     task automatic score(observation_t o);
         word_t expected;
+        if (o.put) begin
+            if (queue.size()>=DEPTH) capacity_error=1;
+            verify(queue.size()<DEPTH,"SCORE_CAPACITY");
+        end
         if (o.take) begin
+            if (queue.size()==0) empty_error=1;
             verify(queue.size()>0,"SCORE_EMPTY");
             if (queue.size()>0) begin
                 expected=queue.pop_front();
+                if (rd_data !== expected) data_error=1;
                 verify(rd_data===expected,"SCORE_DATA");
             end
             received++;
         end
         if (o.put) begin
-            verify(queue.size()<DEPTH,"SCORE_CAPACITY");
             queue.push_back(o.data); written++;
         end
     endtask
@@ -79,11 +85,11 @@ module tb_async_fifo #(parameter int DATA_WIDTH=8, ADDR_WIDTH=4);
         #999ps;
         w_left--; r_left--; wt=w_left==0; rt=r_left==0;
         o=observe(wt && !wr_clk,rt && !rd_clk);
-        if (o.w_edge && wr_en && full) blocked_w++;
-        if (o.r_edge && rd_en && empty) blocked_r++;
-        if (o.w_edge && o.r_edge && wr_en && rd_en) begin
-            if (queue.size()==DEPTH) both_full++;
-            if (queue.size()==0) both_empty++;
+        if (wr_reset_n && rd_reset_n && o.w_edge && wr_en && full) blocked_w++;
+        if (wr_reset_n && rd_reset_n && o.r_edge && rd_en && empty) blocked_r++;
+        if (wr_reset_n && rd_reset_n && o.w_edge && o.r_edge && wr_en && rd_en) begin
+            if (queue.size()==DEPTH && full && !empty) both_full++;
+            if (queue.size()==0 && empty && !full) both_empty++;
         end
 `ifdef QUESTA_COVERAGE
         if ((o.w_edge || o.r_edge) && wr_reset_n && rd_reset_n)
@@ -146,6 +152,7 @@ module tb_async_fifo #(parameter int DATA_WIDTH=8, ADDR_WIDTH=4);
         verify(written==received+flushed,"CONSERVATION");
         verify(blocked_w>0 && blocked_r>0,"BLOCKED_REQUESTS");
         if (ratio==2) verify(both_full>0 && both_empty>0,"SIMULTANEOUS_BOUNDARIES");
+        $display("SCORE data=%0d capacity=%0d underflow=%0d",data_error,capacity_error,empty_error);
         $display("SUMMARY seed=%0d ratio=%0d writes=%0d reads=%0d flushed=%0d checks=%0d errors=%0d",
                  seed,ratio,written,received,flushed,checks,errors);
 `ifdef FIFO_SVA

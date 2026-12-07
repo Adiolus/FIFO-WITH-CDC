@@ -1,0 +1,5 @@
+GOLDEN     CLEAN  SVA=- queue=-
+BINARY     KILLED SVA=flag_equation,gray,watermark queue=-
+ONE_FF     KILLED SVA=flag_equation,two_stage,watermark queue=-
+RAW        KILLED SVA=flag_equation,two_stage,watermark queue=-
+LATE_FULL  KILLED SVA=data,flag_equation,overflow,safe_flags queue=capacity,data
