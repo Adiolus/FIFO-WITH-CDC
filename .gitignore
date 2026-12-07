@@ -1,0 +1,14 @@
+.DS_Store
+/build/
+/synth/build/
+obj_dir/
+work/
+transcript
+*.vcd
+*.fst
+*.ucdb
+*.wlf
+core
+core.*
+__pycache__/
+.history_sta
