@@ -1,4 +1,4 @@
-# Asynchronous FIFO interview questions
+# Asynchronous FIFO design notes
 
 **Why keep binary and Gray pointers?** Binary makes incrementing and indexing cheap. The extra bit records which lap the pointer is on. At depth 16, binary 7 → 8 changes four bits, and independently sampled bits can describe a pointer the sender never produced. Reflected Gray code uses `b ^ (b >> 1)`. Each single increment, including wrap, changes one source bit. Register the Gray value before crossing so combinational glitches cannot enter the synchroniser. A slower receiver can skip several legal Gray values. Apply the one-bit-change assertion on the **source** clock.
 

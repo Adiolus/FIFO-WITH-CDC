@@ -13,7 +13,7 @@ Depth is `2**ADDR_WIDTH` words, with a minimum of four. The default is 16 × 8. 
 
 The registered watermark outputs compare local occupancy estimates to inclusive thresholds. `ALMOST_FULL_LEVEL` defaults to depth minus one, and `ALMOST_EMPTY_LEVEL` defaults to one. Set `ENABLE_ALMOST=0` to tie both outputs low. Delayed remote pointers make the write estimate conservative about free space and the read estimate conservative about available data.
 
-[Baseline audit](docs/audit.md) · [Interview Q&A and FIFO sizing example](docs/design_notes.md)
+[Baseline audit](docs/audit.md) · [Design notes and FIFO sizing example](docs/design_notes.md)
 
 ## Verification results
 
