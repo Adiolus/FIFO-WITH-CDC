@@ -1,0 +1,10 @@
+# ns, pF. Related interface pins have a 1 ns external timing budget.
+create_clock -name wr_clk -period 10 [get_ports wr_clk]
+create_clock -name rd_clk -period 14 [get_ports rd_clk]
+set_clock_groups -asynchronous -group [get_clocks wr_clk] -group [get_clocks rd_clk]
+set_input_delay -clock wr_clk 1 [get_ports {wr_en wr_data*}]
+set_input_delay -clock rd_clk 1 [get_ports rd_en]
+set_output_delay -clock wr_clk 1 [get_ports {full almost_full}]
+set_output_delay -clock rd_clk 1 [get_ports {empty almost_empty rd_data*}]
+set_load 0.010 [all_outputs]
+set_false_path -from [get_ports {wr_reset_n rd_reset_n}]

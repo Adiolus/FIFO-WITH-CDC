@@ -1,0 +1,999 @@
+
+
+1. Executing Verilog-2005 frontend: rtl/async_fifo.sv
+Parsing SystemVerilog input from `rtl/async_fifo.sv' to AST representation.
+Generating RTLIL representation for module `\async_fifo'.
+Generating RTLIL representation for module `\async_fifo_core'.
+Successfully finished Verilog frontend.
+Parameter \DATA_WIDTH = 4
+Parameter \ADDR_WIDTH = 2
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\async_fifo_core'.
+Parameter \DATA_WIDTH = 4
+Parameter \ADDR_WIDTH = 2
+Generating RTLIL representation for module `$paramod$6bccc95e409582a28f1d710c99c739bb7e4edb43\async_fifo_core'.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \async_fifo_core
+
+3.2. Analyzing design hierarchy..
+Top module:  \async_fifo_core
+Removing unused module `\async_fifo'.
+Removed 1 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\async_fifo_core.$proc$rtl/async_fifo.sv:0$171'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:0$171'.
+Cleaned up 2 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/async_fifo.sv:53$102 in module async_fifo_core.
+Marked 1 switch rules as full_case in process $proc$rtl/async_fifo.sv:76$104 in module async_fifo_core.
+Marked 1 switch rules as full_case in process $proc$rtl/async_fifo.sv:80$106 in module async_fifo_core.
+Marked 1 switch rules as full_case in process $proc$rtl/async_fifo.sv:113$116 in module async_fifo_core.
+Marked 1 switch rules as full_case in process $proc$rtl/async_fifo.sv:115$123 in module async_fifo_core.
+Marked 1 switch rules as full_case in process $proc$rtl/async_fifo.sv:122$140 in module async_fifo_core.
+Marked 1 switch rules as full_case in process $proc$rtl/async_fifo.sv:51$100 in module async_fifo_core.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 14 redundant assignments.
+Promoted 15 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \flush_n in `\async_fifo_core.$proc$rtl/async_fifo.sv:53$102'.
+Found async reset \wr_rst_n in `\async_fifo_core.$proc$rtl/async_fifo.sv:76$104'.
+Found async reset \rd_rst_n in `\async_fifo_core.$proc$rtl/async_fifo.sv:80$106'.
+Found async reset \wr_rst_n in `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+Found async reset \rd_rst_n in `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+Found async reset \flush_n in `\async_fifo_core.$proc$rtl/async_fifo.sv:51$100'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:53$102'.
+     1/1: $0\rd_pipe[1:0]
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:76$104'.
+     1/2: $0\rd_gray_sync2[2:0]
+     2/2: $0\rd_gray_sync1[2:0]
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:80$106'.
+     1/2: $0\wr_gray_sync2[2:0]
+     2/2: $0\wr_gray_sync1[2:0]
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:113$116'.
+     1/3: $1$memwr$\mem$rtl/async_fifo.sv:114$98_EN[3:0]$122
+     2/3: $1$memwr$\mem$rtl/async_fifo.sv:114$98_DATA[3:0]$121
+     3/3: $1$memwr$\mem$rtl/async_fifo.sv:114$98_ADDR[1:0]$120
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+     1/9: $0\almost_full[0:0]
+     2/9: $1\binary$func$rtl/async_fifo.sv:120$94.$fordecl_block$1.i[31:0]$130
+     3/9: $1\binary$func$rtl/async_fifo.sv:120$94.$result[2:0]$128 [2]
+     4/9: $1\binary$func$rtl/async_fifo.sv:120$94.$result[2:0]$128 [1]
+     5/9: $1\binary$func$rtl/async_fifo.sv:120$94.$result[2:0]$128 [0]
+     6/9: $1\binary$func$rtl/async_fifo.sv:120$94.g[2:0]$129
+     7/9: $0\full[0:0]
+     8/9: $0\wr_gray[2:0]
+     9/9: $0\wr_bin[2:0]
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+     1/10: $0\almost_empty[0:0]
+     2/10: $1\binary$func$rtl/async_fifo.sv:128$95.$fordecl_block$1.i[31:0]$147
+     3/10: $1\binary$func$rtl/async_fifo.sv:128$95.$result[2:0]$145 [2]
+     4/10: $1\binary$func$rtl/async_fifo.sv:128$95.$result[2:0]$145 [1]
+     5/10: $1\binary$func$rtl/async_fifo.sv:128$95.$result[2:0]$145 [0]
+     6/10: $1\binary$func$rtl/async_fifo.sv:128$95.g[2:0]$146
+     7/10: $0\empty[0:0]
+     8/10: $0\rd_gray[2:0]
+     9/10: $0\rd_bin[2:0]
+    10/10: $0\rd_data[3:0]
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:0$159'.
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:0$165'.
+Creating decoders for process `\async_fifo_core.$proc$rtl/async_fifo.sv:51$100'.
+     1/1: $0\wr_pipe[1:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\async_fifo_core.\gray$func$rtl/async_fifo.sv:88$92.$result' from process `\async_fifo_core.$proc$rtl/async_fifo.sv:0$159'.
+No latch inferred for signal `\async_fifo_core.\gray$func$rtl/async_fifo.sv:88$96.$result' from process `\async_fifo_core.$proc$rtl/async_fifo.sv:0$159'.
+No latch inferred for signal `\async_fifo_core.\gray$func$rtl/async_fifo.sv:88$96.b' from process `\async_fifo_core.$proc$rtl/async_fifo.sv:0$159'.
+No latch inferred for signal `\async_fifo_core.\gray$func$rtl/async_fifo.sv:89$93.$result' from process `\async_fifo_core.$proc$rtl/async_fifo.sv:0$165'.
+No latch inferred for signal `\async_fifo_core.\gray$func$rtl/async_fifo.sv:89$97.$result' from process `\async_fifo_core.$proc$rtl/async_fifo.sv:0$165'.
+No latch inferred for signal `\async_fifo_core.\gray$func$rtl/async_fifo.sv:89$97.b' from process `\async_fifo_core.$proc$rtl/async_fifo.sv:0$165'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\async_fifo_core.\rd_pipe' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:53$102'.
+  created $adff cell `$procdff$187' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\rd_gray_sync1' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:76$104'.
+  created $adff cell `$procdff$192' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\rd_gray_sync2' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:76$104'.
+  created $adff cell `$procdff$197' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\wr_gray_sync1' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:80$106'.
+  created $adff cell `$procdff$202' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\wr_gray_sync2' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:80$106'.
+  created $adff cell `$procdff$207' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.$memwr$\mem$rtl/async_fifo.sv:114$98_ADDR' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:113$116'.
+  created $dff cell `$procdff$208' with positive edge clock.
+Creating register for signal `\async_fifo_core.$memwr$\mem$rtl/async_fifo.sv:114$98_DATA' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:113$116'.
+  created $dff cell `$procdff$209' with positive edge clock.
+Creating register for signal `\async_fifo_core.$memwr$\mem$rtl/async_fifo.sv:114$98_EN' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:113$116'.
+  created $dff cell `$procdff$210' with positive edge clock.
+Creating register for signal `\async_fifo_core.\full' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+  created $adff cell `$procdff$215' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\almost_full' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+  created $adff cell `$procdff$220' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\wr_bin' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+  created $adff cell `$procdff$225' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\wr_gray' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+  created $adff cell `$procdff$230' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\binary$func$rtl/async_fifo.sv:120$94.$result' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+  created $adff cell `$procdff$235' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\binary$func$rtl/async_fifo.sv:120$94.g' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+  created $adff cell `$procdff$240' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\binary$func$rtl/async_fifo.sv:120$94.$fordecl_block$1.i' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+  created $dff cell `$procdff$247' with positive edge clock.
+Creating register for signal `\async_fifo_core.\rd_data' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+  created $adff cell `$procdff$252' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\empty' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+  created $adff cell `$procdff$257' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\almost_empty' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+  created $adff cell `$procdff$262' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\rd_bin' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+  created $adff cell `$procdff$267' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\rd_gray' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+  created $adff cell `$procdff$272' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\binary$func$rtl/async_fifo.sv:128$95.$result' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+  created $adff cell `$procdff$277' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\binary$func$rtl/async_fifo.sv:128$95.g' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+  created $adff cell `$procdff$282' with positive edge clock and positive level reset.
+Creating register for signal `\async_fifo_core.\binary$func$rtl/async_fifo.sv:128$95.$fordecl_block$1.i' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+  created $dff cell `$procdff$289' with positive edge clock.
+Creating register for signal `\async_fifo_core.\wr_pipe' using process `\async_fifo_core.$proc$rtl/async_fifo.sv:51$100'.
+  created $adff cell `$procdff$294' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:53$102'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:76$104'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:80$106'.
+Found and cleaned up 1 empty switch in `\async_fifo_core.$proc$rtl/async_fifo.sv:113$116'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:113$116'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:115$123'.
+Found and cleaned up 1 empty switch in `\async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:122$140'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:0$159'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:0$165'.
+Removing empty process `async_fifo_core.$proc$rtl/async_fifo.sv:51$100'.
+Cleaned up 2 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+<suppressed ~53 debug messages>
+
+5. Executing SYNTH pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \async_fifo_core
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \async_fifo_core
+Removed 0 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+Removed 38 unused cells and 129 unused wires.
+<suppressed ~41 debug messages>
+
+5.5. Executing CHECK pass (checking for obvious problems).
+Checking module async_fifo_core...
+Found and reported 0 problems.
+
+5.6. Executing OPT pass (performing simple optimizations).
+
+5.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+5.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+    Consolidated identical input bits for $mux cell $procmux$173:
+      Old ports: A=4'0000, B=4'1111, Y=$0$memwr$\mem$rtl/async_fifo.sv:114$98_EN[3:0]$119
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$rtl/async_fifo.sv:114$98_EN[3:0]$119 [0]
+      New connections: $0$memwr$\mem$rtl/async_fifo.sv:114$98_EN[3:0]$119 [3:1] = { $0$memwr$\mem$rtl/async_fifo.sv:114$98_EN[3:0]$119 [0] $0$memwr$\mem$rtl/async_fifo.sv:114$98_EN[3:0]$119 [0] $0$memwr$\mem$rtl/async_fifo.sv:114$98_EN[3:0]$119 [0] }
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 1 changes.
+
+5.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+5.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 0 changes.
+
+5.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.6.16. Finished OPT passes. (There is nothing left to do.)
+
+5.7. Executing FSM pass (extract and optimize FSM).
+
+5.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.8. Executing OPT pass (performing simple optimizations).
+
+5.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+5.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 0 changes.
+
+5.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$252 ($adff) from module async_fifo_core (D = $memrd$\mem$rtl/async_fifo.sv:129$158_DATA, Q = \rd_data).
+
+5.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+5.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+5.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 0 changes.
+
+5.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.8.16. Finished OPT passes. (There is nothing left to do.)
+
+5.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from port B of cell async_fifo_core.$add$rtl/async_fifo.sv:86$112 ($add).
+Removed top 2 bits (of 3) from port B of cell async_fifo_core.$add$rtl/async_fifo.sv:87$113 ($add).
+Removed top 1 bits (of 3) from port B of cell async_fifo_core.$ge$rtl/async_fifo.sv:120$138 ($ge).
+Removed top 2 bits (of 3) from port B of cell async_fifo_core.$le$rtl/async_fifo.sv:128$156 ($le).
+Removed top 1 bits (of 3) from port A of cell async_fifo_core.$xor$rtl/async_fifo.sv:62$164 ($xor).
+Removed top 1 bits (of 3) from port A of cell async_fifo_core.$xor$rtl/async_fifo.sv:62$170 ($xor).
+
+5.10. Executing PEEPOPT pass (run peephole optimizers).
+
+5.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module async_fifo_core:
+  creating $macc model for $add$rtl/async_fifo.sv:86$112 ($add).
+  creating $macc model for $add$rtl/async_fifo.sv:87$113 ($add).
+  creating $macc model for $sub$rtl/async_fifo.sv:120$137 ($sub).
+  creating $macc model for $sub$rtl/async_fifo.sv:128$155 ($sub).
+  creating $alu model for $macc $sub$rtl/async_fifo.sv:128$155.
+  creating $alu model for $macc $sub$rtl/async_fifo.sv:120$137.
+  creating $alu model for $macc $add$rtl/async_fifo.sv:87$113.
+  creating $alu model for $macc $add$rtl/async_fifo.sv:86$112.
+  creating $alu model for $ge$rtl/async_fifo.sv:120$138 ($ge): new $alu
+  creating $alu model for $le$rtl/async_fifo.sv:128$156 ($le): new $alu
+  creating $alu cell for $le$rtl/async_fifo.sv:128$156: $auto$alumacc.cc:495:replace_alu$301
+  creating $alu cell for $ge$rtl/async_fifo.sv:120$138: $auto$alumacc.cc:495:replace_alu$310
+  creating $alu cell for $add$rtl/async_fifo.sv:86$112: $auto$alumacc.cc:495:replace_alu$323
+  creating $alu cell for $add$rtl/async_fifo.sv:87$113: $auto$alumacc.cc:495:replace_alu$326
+  creating $alu cell for $sub$rtl/async_fifo.sv:120$137: $auto$alumacc.cc:495:replace_alu$329
+  creating $alu cell for $sub$rtl/async_fifo.sv:128$155: $auto$alumacc.cc:495:replace_alu$332
+  created 6 $alu and 0 $macc cells.
+
+5.13. Executing SHARE pass (SAT-based resource sharing).
+
+5.14. Executing OPT pass (performing simple optimizations).
+
+5.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+5.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 0 changes.
+
+5.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+5.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+5.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 0 changes.
+
+5.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.14.16. Finished OPT passes. (There is nothing left to do.)
+
+5.15. Executing MEMORY pass.
+
+5.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing async_fifo_core.mem write port 0.
+
+5.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\async_fifo_core': merging output FF to cell.
+
+5.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+Removed 1 unused cells and 5 unused wires.
+<suppressed ~2 debug messages>
+
+5.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.17. Executing OPT pass (performing simple optimizations).
+
+5.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+<suppressed ~13 debug messages>
+
+5.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+5.17.5. Finished fast OPT passes.
+
+5.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem in module \async_fifo_core:
+  created 4 $dff cells and 0 static cells of width 4.
+Extracted data FF from read port 0 of async_fifo_core.mem: $\mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+
+5.19. Executing OPT pass (performing simple optimizations).
+
+5.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+<suppressed ~5 debug messages>
+
+5.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+5.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 0 changes.
+
+5.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.19.6. Executing OPT_SHARE pass.
+
+5.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+Removed 1 unused cells and 11 unused wires.
+<suppressed ~2 debug messages>
+
+5.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+5.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 0 changes.
+
+5.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.19.14. Executing OPT_SHARE pass.
+
+5.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\mem[3]$354 ($dff) from module async_fifo_core (D = \wr_data, Q = \mem[3]).
+Adding EN signal on $memory\mem[2]$352 ($dff) from module async_fifo_core (D = \wr_data, Q = \mem[2]).
+Adding EN signal on $memory\mem[1]$350 ($dff) from module async_fifo_core (D = \wr_data, Q = \mem[1]).
+Adding EN signal on $memory\mem[0]$348 ($dff) from module async_fifo_core (D = \wr_data, Q = \mem[0]).
+
+5.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+Removed 4 unused cells and 4 unused wires.
+<suppressed ~5 debug messages>
+
+5.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \async_fifo_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1 debug messages>
+
+5.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \async_fifo_core.
+Performed a total of 0 changes.
+
+5.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+Removed a total of 0 cells.
+
+5.19.22. Executing OPT_SHARE pass.
+
+5.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+
+5.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+
+5.19.26. Finished OPT passes. (There is nothing left to do.)
+
+5.20. Executing TECHMAP pass (map to technology primitives).
+
+5.20.1. Executing Verilog-2005 frontend: /tmp/eda/root/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/eda/root/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_xor.
+Using template $paramod$2116a631f856d4d4902c2618dca73dafa3b8c9c0\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~405 debug messages>
+
+5.21. Executing OPT pass (performing simple optimizations).
+
+5.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module async_fifo_core.
+<suppressed ~79 debug messages>
+
+5.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\async_fifo_core'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+5.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \async_fifo_core..
+Removed 16 unused cells and 187 unused wires.
+<suppressed ~17 debug messages>
+
+5.21.5. Finished fast OPT passes.
+
+5.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `async_fifo_core'. Setting top module to async_fifo_core.
+
+5.22.1. Analyzing design hierarchy..
+Top module:  \async_fifo_core
+
+5.22.2. Analyzing design hierarchy..
+Top module:  \async_fifo_core
+Removed 0 unused modules.
+
+5.23. Printing statistics.
+
+=== async_fifo_core ===
+
+   Number of wires:                 97
+   Number of wire bits:            203
+   Number of public wires:          40
+   Number of public wire bits:      92
+   Number of ports:                 12
+   Number of port bits:             18
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                154
+     $_AND_                         26
+     $_DFFE_PN0P_                    4
+     $_DFFE_PP_                     16
+     $_DFF_PN0_                     26
+     $_DFF_PN1_                      4
+     $_MUX_                         12
+     $_NOT_                         21
+     $_OR_                          14
+     $_XOR_                         31
+
+5.24. Executing CHECK pass (checking for obvious problems).
+Checking module async_fifo_core...
+Found and reported 0 problems.
+
+6. Executing CHECK pass (checking for obvious problems).
+PASS no inferred latches (small)
+Checking module async_fifo_core...
+Found and reported 0 problems.
+
+7. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+7.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF cells in module `\async_fifo_core':
+  mapped 16 $_DFFE_PP_ cells to \sky130_fd_sc_hd__edfxtp_1 cells.
+  mapped 30 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 4 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_2 cells.
+
+8. Executing ABC pass (technology mapping using ABC).
+
+8.1. Extracting gate netlist of module `\async_fifo_core' to `<abc-temp-dir>/input.blif'..
+Extracted 108 gates and 146 wires to a netlist network with 38 inputs and 23 outputs.
+
+8.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /tmp/eda/sky130.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.10 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/tmp/eda/sky130.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.14 sec
+ABC: Memory =   19.81 MB. Time =     0.14 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:        4
+ABC RESULTS:        internal signals:       85
+ABC RESULTS:           input signals:       38
+ABC RESULTS:          output signals:       23
+Removing temp directory.
+Removed 0 unused cells and 113 unused wires.
+
+9. Printing statistics.
+
+=== async_fifo_core ===
+
+   Number of wires:                 83
+   Number of wire bits:            135
+   Number of public wires:          38
+   Number of public wire bits:      90
+   Number of ports:                 12
+   Number of port bits:             18
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                107
+     sky130_fd_sc_hd__a211oi_1       1
+     sky130_fd_sc_hd__a21o_1         1
+     sky130_fd_sc_hd__a21oi_1        3
+     sky130_fd_sc_hd__a2bb2oi_1      1
+     sky130_fd_sc_hd__a31oi_1        1
+     sky130_fd_sc_hd__and2_0         2
+     sky130_fd_sc_hd__clkinv_1       4
+     sky130_fd_sc_hd__dfrtp_1       30
+     sky130_fd_sc_hd__dfstp_2        4
+     sky130_fd_sc_hd__edfxtp_1      16
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      2
+     sky130_fd_sc_hd__mux2_1         5
+     sky130_fd_sc_hd__mux2i_1        1
+     sky130_fd_sc_hd__mux4_2         4
+     sky130_fd_sc_hd__nand2_1        3
+     sky130_fd_sc_hd__nand2b_1       1
+     sky130_fd_sc_hd__nand3_1        2
+     sky130_fd_sc_hd__nand3b_1       1
+     sky130_fd_sc_hd__nand4b_1       1
+     sky130_fd_sc_hd__nor2_1         5
+     sky130_fd_sc_hd__nor3_1         3
+     sky130_fd_sc_hd__o21ai_0        1
+     sky130_fd_sc_hd__o41ai_1        1
+     sky130_fd_sc_hd__xnor2_1       10
+     sky130_fd_sc_hd__xor2_1         4
+
+   Chip area for module '\async_fifo_core': 1791.718400
+     of which used for sequential elements: 1336.281600 (74.58%)
+
+10. Executing SPLITNETS pass (splitting up multi-bit signals).
+Removed 0 unused cells and 18 unused wires.
+
+11. Executing Verilog backend.
+Dumping module `\async_fifo_core'.

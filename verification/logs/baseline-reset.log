@@ -1,0 +1,2 @@
+ORDER ERROR expected=00 got=02
+[120000] %Fatal: tb_reset_contract.sv:19: Assertion failed in tb_reset_contract.unnamedblk1: reset release lost a write
